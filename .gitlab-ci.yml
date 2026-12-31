@@ -1,0 +1,176 @@
+# Pipeline GitLab CI.
+image: mcr.microsoft.com/dotnet/sdk:10.0
+
+variables:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  NUGET_PACKAGES: "$CI_PROJECT_DIR/.nuget/packages"
+  CONFIGURATION: "Release"
+  TEST_PROJECT: "Sleeptrack.Tests/Sleeptrack.Tests.csproj"
+  TEST_OUTPUT: "Sleeptrack.Tests/bin/Release/net10.0"
+  CLIENT_DIR: "Sleeptrack.Client"
+  NODE_IMAGE: "node:22"
+  FF_USE_FASTZIP: "true"
+  CACHE_COMPRESSION_LEVEL: "fastest"
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
+stages:
+  - build
+  - test
+
+cache:
+  key:
+    files:
+      - Sleeptrack/Sleeptrack.csproj
+      - Sleeptrack.Tests/Sleeptrack.Tests.csproj
+  paths:
+    - .nuget/packages
+  policy: pull
+
+build:
+  stage: build
+  cache:
+    key:
+      files:
+        - Sleeptrack/Sleeptrack.csproj
+        - Sleeptrack.Tests/Sleeptrack.Tests.csproj
+    paths:
+      - .nuget/packages
+    policy: pull-push
+  script:
+    - dotnet restore "$TEST_PROJECT"
+    - dotnet build "$TEST_PROJECT" --no-restore -c "$CONFIGURATION"
+  artifacts:
+    expire_in: 1 hour
+    paths:
+      - $TEST_OUTPUT/
+    exclude:
+      - $TEST_OUTPUT/runtimes/win*/**/*
+      - $TEST_OUTPUT/runtimes/osx*/**/*
+      - $TEST_OUTPUT/runtimes/maccatalyst*/**/*
+      - $TEST_OUTPUT/runtimes/browser*/**/*
+      - $TEST_OUTPUT/runtimes/linux-arm*/**/*
+      - $TEST_OUTPUT/runtimes/linux-musl*/**/*
+      - $TEST_OUTPUT/runtimes/linux-x86/**/*
+      - $TEST_OUTPUT/runtimes/linux-s390x/**/*
+      - $TEST_OUTPUT/runtimes/linux-mips64/**/*
+      - $TEST_OUTPUT/runtimes/linux-ppc64le/**/*
+      - $TEST_OUTPUT/runtimes/linux-riscv64/**/*
+
+.client:
+  image: $NODE_IMAGE
+  cache:
+    key:
+      files:
+        - Sleeptrack.Client/package-lock.json
+      prefix: npm
+    paths:
+      - .npm/
+  before_script:
+    - cd "$CLIENT_DIR"
+    - npm ci --cache "$CI_PROJECT_DIR/.npm" --prefer-offline --no-audit --no-fund
+
+client:build:
+  extends: .client
+  stage: build
+  script:
+    - npm run build
+  artifacts:
+    expire_in: 1 week
+    paths:
+      - $CLIENT_DIR/dist/
+
+.tests:
+  stage: test
+  needs: [build]
+  cache: []
+  script:
+    - 'echo "Filtre de tests -> $TEST_FILTER"'
+    - >
+      dotnet test "$TEST_OUTPUT/Sleeptrack.Tests.dll"
+      --test-adapter-path "$TEST_OUTPUT"
+      --filter "$TEST_FILTER"
+      --logger "console;verbosity=normal"
+      --logger "junit;LogFilePath=$CI_PROJECT_DIR/TestResults/$CI_JOB_NAME_SLUG.xml;MethodFormat=Class;FailureBodyFormat=Verbose"
+  artifacts:
+    when: always
+    expire_in: 1 week
+    paths:
+      - TestResults/
+    reports:
+      junit: TestResults/*.xml
+
+tests:compte:
+  extends: .tests
+  variables:
+    TEST_FILTER: "FullyQualifiedName~Sleeptrack.Tests.AccountApiTests.|FullyQualifiedName~Sleeptrack.Tests.AuthorizationTests.|FullyQualifiedName~Sleeptrack.Tests.ApiAccessTests."
+
+tests:administration:
+  extends: .tests
+  variables:
+    TEST_FILTER: "FullyQualifiedName~Sleeptrack.Tests.AdminApiTests."
+
+tests:scoring:
+  extends: .tests
+  variables:
+    TEST_FILTER: "FullyQualifiedName~Sleeptrack.Tests.ScoreApiTests.|FullyQualifiedName~Sleeptrack.Tests.ScoringRulesTests.|FullyQualifiedName~Sleeptrack.Tests.DashboardReactApiTests."
+
+tests:credits:
+  extends: .tests
+  variables:
+    TEST_FILTER: "FullyQualifiedName~Sleeptrack.Tests.PaymentApiTests.|FullyQualifiedName~Sleeptrack.Tests.ConcurrencyTests."
+
+tests:rapports:
+  extends: .tests
+  variables:
+    TEST_FILTER: "FullyQualifiedName~Sleeptrack.Tests.ReportApiTests.|FullyQualifiedName~Sleeptrack.Tests.ReportEmailApiTests."
+
+tests:resume-ia:
+  extends: .tests
+  variables:
+    TEST_FILTER: "FullyQualifiedName~Sleeptrack.Tests.AiSummaryServiceTests.|FullyQualifiedName~Sleeptrack.Tests.AiSummaryIntegrationTests.|FullyQualifiedName~Sleeptrack.Tests.GroqSummaryClientTests."
+
+tests:configuration:
+  extends: .tests
+  variables:
+    TEST_FILTER: "FullyQualifiedName~Sleeptrack.Tests.ProductionConfigurationTests."
+
+tests:mongodb:
+  extends: .tests
+  services:
+    - name: mongo:4.4
+      alias: mongo
+  variables:
+    CI_DEBUG_SERVICES: "true"
+    MONGODB_TEST_CONNECTION: "mongodb://mongo:27017"
+    TEST_FILTER: "Category=MongoDB"
+  before_script:
+    - |
+      for i in $(seq 1 30); do
+        (echo > /dev/tcp/mongo/27017) 2>/dev/null && break
+        sleep 2
+      done
+      if ! (echo > /dev/tcp/mongo/27017) 2>/dev/null; then
+        echo "MongoDB ne répond pas sur mongo:27017 (voir le journal du service plus haut)"
+        exit 1
+      fi
+      echo "MongoDB prêt"
+
+tests:autres:
+  extends: .tests
+  variables:
+    TEST_FILTER: >-
+      Category!=MongoDB&FullyQualifiedName!~Sleeptrack.Tests.AccountApiTests.&FullyQualifiedName!~Sleeptrack.Tests.AuthorizationTests.&FullyQualifiedName!~Sleeptrack.Tests.ApiAccessTests.&FullyQualifiedName!~Sleeptrack.Tests.AdminApiTests.&FullyQualifiedName!~Sleeptrack.Tests.ScoreApiTests.&FullyQualifiedName!~Sleeptrack.Tests.ScoringRulesTests.&FullyQualifiedName!~Sleeptrack.Tests.DashboardReactApiTests.&FullyQualifiedName!~Sleeptrack.Tests.PaymentApiTests.&FullyQualifiedName!~Sleeptrack.Tests.ConcurrencyTests.&FullyQualifiedName!~Sleeptrack.Tests.ReportApiTests.&FullyQualifiedName!~Sleeptrack.Tests.ReportEmailApiTests.&FullyQualifiedName!~Sleeptrack.Tests.AiSummaryServiceTests.&FullyQualifiedName!~Sleeptrack.Tests.AiSummaryIntegrationTests.&FullyQualifiedName!~Sleeptrack.Tests.GroqSummaryClientTests.&FullyQualifiedName!~Sleeptrack.Tests.ProductionConfigurationTests.
+
+client:tests:
+  extends: .client
+  stage: test
+  needs: []
+  script:
+    - npm test

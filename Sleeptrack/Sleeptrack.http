@@ -1,0 +1,104 @@
+@Sleeptrack_HostAddress = http://localhost:5255
+
+# 1. Connexion avec le compte de démonstration (créé au démarrage).
+#    Copier la valeur de "token" de la réponse dans @token ci-dessous.
+POST {{Sleeptrack_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "demo@sleeptrack.test",
+  "password": "Demo1234!"
+}
+
+###
+
+@token = colle-le-jeton-ici
+
+# 2. Chiffres du tableau de bord.
+GET {{Sleeptrack_HostAddress}}/api/scores/summary?days=7
+Authorization: Bearer {{token}}
+Accept-Language: fr
+
+###
+
+# 3. Messages de validation traduits : changer Accept-Language (fr, en, es).
+#    Réponse attendue : 400 avec les messages dans la langue demandée.
+POST {{Sleeptrack_HostAddress}}/api/sleep-entries
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Accept-Language: es
+
+{
+  "date": "2026-11-14",
+  "bedTime": "2026-11-14T07:00:00",
+  "wakeTime": "2026-11-13T23:00:00",
+  "qualityRating": 99,
+  "refreshmentRating": 5
+}
+
+###
+
+# 4. Rapport premium : 1 crédit.
+POST {{Sleeptrack_HostAddress}}/api/reports
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "startDate": "2026-11-01",
+  "endDate": "2026-11-20"
+}
+
+###
+
+GET {{Sleeptrack_HostAddress}}/api/credits
+Authorization: Bearer {{token}}
+
+###
+
+# 5. Sans jeton : 401 avec un message traduit.
+GET {{Sleeptrack_HostAddress}}/api/users/me
+Accept-Language: en
+
+###
+
+# 6. Route d'administration : 403 avec le jeton d'un utilisateur,
+#    200 avec le jeton du compte configuré dans Seed:AdminEmail / Seed:AdminPassword.
+GET {{Sleeptrack_HostAddress}}/api/admin/users
+Authorization: Bearer {{token}}
+
+###
+
+# 7. Achat de crédits : renvoie checkoutUrl (page de paiement Stripe, mode test).
+#    Les 30 crédits sont ajoutés par le webhook Stripe, une seule fois.
+POST {{Sleeptrack_HostAddress}}/api/orders/checkout
+Authorization: Bearer {{token}}
+
+###
+
+# 8. Export de toutes ses données en JSON.
+GET {{Sleeptrack_HostAddress}}/api/users/me/export
+Authorization: Bearer {{token}}
+
+###
+
+# 9. Mot de passe oublié : même réponse que le courriel existe ou non.
+#    Sans serveur SMTP, le courriel est écrit dans App_Data/mails (fichier .eml).
+POST {{Sleeptrack_HostAddress}}/api/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "test@sleeptrack.test"
+}
+
+###
+
+# 10. Nouveau mot de passe avec le jeton du lien reçu (token=...).
+POST {{Sleeptrack_HostAddress}}/api/auth/reset-password
+Content-Type: application/json
+
+{
+  "token": "colle-le-jeton-ici",
+  "newPassword": "Nouveau123!"
+}
+
+###

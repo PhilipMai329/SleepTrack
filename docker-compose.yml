@@ -1,0 +1,54 @@
+# Lancement de l'API et de MongoDB avec Docker.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__Mongo: ${SLEEPTRACK_MONGODB_CONNECTION:-mongodb://mongodb:27017/}
+      Reports__PdfDirectory: /app/App_Data/reports
+      Groq__Enabled: ${SLEEPTRACK_GROQ_ENABLED:-false}
+      Groq__ApiKey: ${SLEEPTRACK_GROQ_API_KEY:-}
+      Groq__Model: ${SLEEPTRACK_GROQ_MODEL:-openai/gpt-oss-120b}
+      Seed__Enabled: ${SLEEPTRACK_SEED_ENABLED:-true}
+      Stripe__SuccessUrl: ${SLEEPTRACK_FRONTEND_URL:-http://localhost:5173}/credits?paiement=reussi
+      Stripe__CancelUrl: ${SLEEPTRACK_FRONTEND_URL:-http://localhost:5173}/credits?paiement=annule
+      PasswordReset__ResetUrl: ${SLEEPTRACK_FRONTEND_URL:-http://localhost:5173}/reinitialiser-mot-de-passe
+      Email__PickupDirectory: /app/App_Data/mails
+      Email__FromAddress: ${SLEEPTRACK_EMAIL_FROM:-}
+      Email__Smtp__Host: ${SLEEPTRACK_SMTP_HOST:-}
+      Email__Smtp__Port: ${SLEEPTRACK_SMTP_PORT:-587}
+      Email__Smtp__Security: ${SLEEPTRACK_SMTP_SECURITY:-StartTls}
+      Email__Smtp__Username: ${SLEEPTRACK_SMTP_USERNAME:-}
+      Email__Smtp__Password: ${SLEEPTRACK_SMTP_PASSWORD:-}
+      Swagger__Enabled: "true"
+      Jwt__Key: ${SLEEPTRACK_JWT_KEY:-}
+      Seed__AdminEmail: ${SLEEPTRACK_ADMIN_EMAIL:-}
+      Seed__AdminPassword: ${SLEEPTRACK_ADMIN_PASSWORD:-}
+      Stripe__SecretKey: ${SLEEPTRACK_STRIPE_SECRET_KEY:-}
+      Stripe__WebhookSecret: ${SLEEPTRACK_STRIPE_WEBHOOK_SECRET:-}
+      Google__ClientId: ${SLEEPTRACK_GOOGLE_CLIENT_ID:-}
+    ports:
+      - "${SLEEPTRACK_HTTP_PORT:-8080}:8080"
+    volumes:
+      - report_files:/app/App_Data
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+  mongodb:
+    image: mongo:8.0
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand('ping').ok ? 0 : 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  mongodb_data:
+  report_files:

@@ -1,0 +1,74 @@
+/* Animations. */
+.mascot-tail {
+  transform-origin: 146px 172px;
+}
+.mascot-eyes {
+  transform-origin: 100px 106px;
+}
+.mascot-hat {
+  transform-origin: 100px 80px;
+}
+.mascot[data-motion="on"] .mascot-tail {
+  animation: mascot-tail-sway 5.8s ease-in-out infinite;
+}
+.mascot[data-motion="on"]:not([data-eyes="closed"]) .mascot-eyes {
+  animation: mascot-blink 6.4s ease-in-out infinite;
+}
+@keyframes mascot-tail-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes mascot-blink {
+  0%,
+  42%,
+  46%,
+  100% {
+    transform: scaleY(1);
+  }
+  44% {
+    transform: scaleY(0.08);
+  }
+}
+.week-track i {
+  transition:
+    height 0.65s cubic-bezier(0.22, 0.72, 0.18, 1),
+    background 0.25s;
+}
+.night-selection-light {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #e6d7fa 35%, #ad88d000 75%);
+  box-shadow: 0 0 22px 8px #ae8cce65;
+  pointer-events: none;
+  z-index: 1000;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot .mascot-tail,
+  .mascot .mascot-eyes {
+    animation: none !important;
+  }
+  .week-track i {
+    transition: none;
+  }
+  .night-selection-light {
+    display: none;
+  }
+}

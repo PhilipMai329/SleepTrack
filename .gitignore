@@ -1,0 +1,77 @@
+# ---------------------------------------------
+# .gitignore — Projet .NET / Visual Studio
+# ---------------------------------------------
+
+# Dossiers de build
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+*.log
+
+# Résultats de build / debug / release
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]uild/
+[Bb]uilds/
+
+# Fichiers utilisateur Visual Studio / Rider
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+.vs/
+.vscode/
+.idea/
+
+# Fichiers NuGet
+*.nupkg
+*.snupkg
+**/packages/*
+!**/packages/build/
+project.lock.json
+project.assets.json
+*.nuget.props
+*.nuget.targets
+
+# Caches et fichiers générés
+*.cache
+*.tmp
+*.pdb
+*.dll
+*.exe
+*.resources
+
+# Fichiers de configuration locale / secrets
+appsettings.*.local.json
+secrets.json
+# Variables de docker-compose (modèle sans valeurs : .env.example)
+.env
+.env.*
+!.env.example
+
+# Fichiers écrits par l'API à l'exécution : PDF des rapports (App_Data/reports) et courriels .eml
+# sans SMTP (App_Data/mails), qui contiennent des adresses et des liens « mot de passe oublié ».
+Sleeptrack/App_Data/
+*.Development.json
+
+# Résultats de tests
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+
+# Divers OS
+.DS_Store
+Thumbs.db
+desktop.ini

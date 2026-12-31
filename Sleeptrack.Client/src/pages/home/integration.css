@@ -1,0 +1,10 @@
+/* Ajustements de l'accueil. */
+#sleeptrack-home a {
+  text-decoration: none;
+}
+#sleeptrack-home .sb-detail a {
+  text-decoration: underline;
+}
+#sleeptrack-home h1 {
+  font-family: inherit;
+}

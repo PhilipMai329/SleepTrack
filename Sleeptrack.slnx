@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Sleeptrack/Sleeptrack.csproj" />
+  <Project Path="Sleeptrack.Tests/Sleeptrack.Tests.csproj" />
+</Solution>

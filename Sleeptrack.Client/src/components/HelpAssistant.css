@@ -1,0 +1,100 @@
+/* Styles de l'assistant d'aide. */
+.help-assistant-launcher {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: var(--tap, 44px);
+  border: 1px solid var(--line-strong, #d9c7e8);
+  border-radius: var(--pill, 999px);
+  padding: .75rem 1.2rem;
+  background: var(--ink, #2b2440);
+  color: var(--on-ink, #fff);
+  box-shadow: var(--shadow-lift, 0 6px 24px rgba(43, 36, 64, .2));
+  font: 600 1rem/1.4 var(--font, system-ui, sans-serif);
+  cursor: pointer;
+}
+.help-assistant-launcher:hover { background: var(--ink-hover, #43385f); }
+.help-assistant-launcher span {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.help-assistant-dialog {
+  box-sizing: border-box;
+  position: fixed;
+  inset: auto 1.5rem 1.5rem auto;
+  margin: 0;
+  width: min(440px, calc(100vw - 3rem));
+  max-height: calc(100dvh - 3rem);
+  padding: 1.4rem;
+  overflow: auto;
+  border: 1px solid var(--line-strong, #d9c7e8);
+  border-radius: var(--r-xl, 20px);
+  background: var(--surface, #fff);
+  color: var(--ink, #2b2440);
+  box-shadow: var(--shadow-lift, 0 20px 70px rgba(9, 3, 27, .25));
+  font: 1rem/1.5 var(--font, system-ui, sans-serif);
+}
+.help-assistant-dialog::backdrop { background: var(--scrim, rgba(43, 36, 64, .45)); }
+.help-assistant-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.help-assistant-header h2 { margin: 0; font-size: 1.35rem; }
+.help-assistant-close {
+  min-width: var(--tap, 44px);
+  min-height: var(--tap, 44px);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+.help-assistant-disclaimer { padding: .65rem; border-radius: var(--r-sm, 10px); background: var(--soft, #f3ecf8); font-size: .88rem; }
+.help-assistant-messages { height: min(280px, 34dvh); overflow-y: auto; overflow-wrap: anywhere; padding: .3rem; }
+.help-assistant-welcome { margin-top: 0; }
+.help-assistant-message { margin: .7rem 0; padding: .7rem; border: 1px solid var(--line, #e4d8ee); border-radius: var(--r-md, 12px); }
+.help-assistant-message p { margin: .3rem 0; white-space: pre-wrap; }
+.help-assistant-user { margin-left: 1.5rem; background: var(--soft, #f3ecf8); }
+.help-assistant-message small { display: block; color: var(--muted, #5a5170); font-size: .75rem; }
+.help-assistant-status { min-height: 1.5em; margin: .3rem 0; color: var(--muted, #5a5170); font-size: .85rem; }
+.help-assistant-form { display: grid; gap: .5rem; }
+.help-assistant-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+  padding: .65rem;
+  border: 1px solid var(--input-line, #8a7b9f);
+  border-radius: var(--r-sm, 10px);
+  background: var(--surface, #fff);
+  color: inherit;
+  font: inherit;
+}
+.help-assistant-form textarea::placeholder { color: var(--placeholder, #7a6c8f); }
+.help-assistant-form button {
+  justify-self: end;
+  min-height: var(--tap, 44px);
+  padding: 0 1.2rem;
+  border: 0;
+  border-radius: var(--pill, 999px);
+  background: var(--ink, #2b2440);
+  color: var(--on-ink, #fff);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.help-assistant-form button:disabled { background: var(--disabled-bg, #e6e0ec); color: var(--disabled-ink, #4f4664); cursor: default; }
+.help-assistant-privacy { margin-bottom: 0; color: var(--muted, #5a5170); font-size: .75rem; }
+.help-assistant-dialog :focus-visible,
+.help-assistant-launcher:focus-visible { outline: 3px solid var(--accent, #6b4589); outline-offset: 3px; }
+@media (max-width: 480px) {
+  .help-assistant-dialog { inset: auto .5rem .5rem .5rem; width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); padding: 1rem; }
+  .help-assistant-launcher { right: .75rem; bottom: .75rem; }
+}
+@media print {
+  .help-assistant-launcher { display: none; }
+}

@@ -1,0 +1,326 @@
+/* Styles de nuit de l'accueil. */
+body.sleeptrack-home-page {
+  background: var(--page);
+}
+
+#sleeptrack-home {
+  --home-card: color-mix(in srgb, var(--surface) 72%, transparent);
+  --home-card-line: var(--line);
+  --home-night: #14112a;
+  --home-night-ink: #eeeaf7;
+  --home-night-muted: #b6adcc;
+  --home-night-accent: #cdb6f5;
+  --home-night-line: rgba(238, 234, 247, 0.16);
+  --sb-ink: var(--ink);
+  --sb-muted: var(--muted);
+  --sb-accent: var(--accent);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font);
+}
+
+#sleeptrack-home h1,
+#sleeptrack-home .sd-section-title,
+#sleeptrack-home .sd-habits h2,
+#sleeptrack-home .sd-lead,
+#sleeptrack-home .sd-service summary h3,
+#sleeptrack-home .sd-project h3,
+#sleeptrack-home .sd-journey-grid h3,
+#sleeptrack-home .sd-values h3,
+#sleeptrack-home .sd-credit-grid h3,
+#sleeptrack-home .sd-habit-words span,
+#sleeptrack-home .sb-detail h2 {
+  font-family: var(--display);
+  font-weight: 400;
+}
+
+#sleeptrack-home .sb-intro {
+  width: calc(100% - 80px);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 48px 0 0;
+}
+
+#sleeptrack-home h1 {
+  color: var(--ink);
+  font-size: clamp(36px, 5vw, 58px);
+  letter-spacing: -1.4px;
+  line-height: 1.08;
+}
+
+#sleeptrack-home h1 span {
+  color: var(--accent);
+}
+
+#sleeptrack-home .sb-intro p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#sleeptrack-home .sb-stage {
+  width: calc(100% - 80px);
+  max-width: 1440px;
+  margin: 24px auto 0;
+  border: 1px solid var(--home-night-line);
+  border-radius: 28px;
+  background: radial-gradient(ellipse at 50% 52%, #3a2c6a59, transparent 63%), color-mix(in srgb, var(--home-night) 88%, transparent);
+  color: var(--home-night-ink);
+  overflow: hidden;
+}
+
+#sleeptrack-home .sb-symbolic,
+#sleeptrack-home .sb-loading {
+  color: var(--home-night-muted);
+}
+
+#sleeptrack-home .sb-bubble {
+  border: 1px solid var(--home-night-line);
+  background: radial-gradient(circle at 32% 22%, #ffffff1f, transparent 45%), rgba(42, 36, 69, 0.55);
+  box-shadow: inset 0 1px 0 #ffffff1a, 0 0 0 1px color-mix(in srgb, var(--bc) 35%, transparent), 0 0 26px color-mix(in srgb, var(--bc) 22%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--home-night-ink);
+  text-shadow: none;
+}
+
+#sleeptrack-home .sb-bubble::before {
+  border-top-color: #ffffff40;
+  border-left-color: #ffffff1a;
+}
+
+#sleeptrack-home .sb-bubble::after {
+  opacity: 0.45;
+}
+
+#sleeptrack-home .sb-bubble svg {
+  color: color-mix(in srgb, var(--bc) 55%, white);
+  filter: none;
+}
+
+#sleeptrack-home .sb-bubble:hover,
+#sleeptrack-home .sb-bubble[aria-pressed="true"] {
+  border: 1px solid var(--home-night-accent);
+  background: radial-gradient(circle at 32% 22%, #ffffff26, transparent 45%), rgba(58, 44, 106, 0.75);
+  box-shadow: inset 0 1px 0 #ffffff26, 0 0 0 1px var(--home-night-accent), 0 0 30px #cdb6f540;
+}
+
+#sleeptrack-home .sb-detail {
+  border: 1px solid var(--home-night-line);
+  border-radius: 20px;
+  background: #1e1a36;
+  color: var(--home-night-ink);
+  box-shadow: 0 16px 40px #00000059;
+}
+
+#sleeptrack-home .sb-detail h2 {
+  color: var(--home-night-ink);
+}
+
+#sleeptrack-home .sb-detail p {
+  color: var(--home-night-muted);
+}
+
+#sleeptrack-home .sb-detail a {
+  color: var(--home-night-accent);
+}
+
+#sleeptrack-home .sb-bottom p {
+  color: var(--muted);
+}
+
+#sleeptrack-home .sb-discover {
+  color: var(--accent);
+}
+
+#sleeptrack-home .sb-change {
+  min-height: 52px;
+  padding: 14px 40px;
+  border: 1px solid var(--accent);
+  border-radius: var(--pill, 999px);
+  background: var(--accent);
+  color: var(--on-ink);
+  font: 500 16px var(--font);
+  box-shadow: none;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+#sleeptrack-home .sb-change:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+  transform: translateY(-1px);
+}
+
+#sleeptrack-home .sd-content {
+  --overview-paper: transparent;
+  --overview-ink: var(--ink);
+  --overview-muted: var(--muted);
+  --overview-dark: transparent;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font);
+}
+
+#sleeptrack-home .sd-dark {
+  background: transparent;
+  color: var(--ink);
+}
+
+#sleeptrack-home .sd-gallery,
+#sleeptrack-home .sd-reports,
+#sleeptrack-home .sd-last-call {
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+}
+
+#sleeptrack-home .sd-section-title,
+#sleeptrack-home .sd-content h2,
+#sleeptrack-home .sd-content h3,
+#sleeptrack-home .sd-project h3 {
+  color: var(--ink);
+}
+
+#sleeptrack-home .sd-label,
+#sleeptrack-home .sd-value-name,
+#sleeptrack-home .sd-journey-grid article > span,
+#sleeptrack-home .sd-report-content > span {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+#sleeptrack-home .sd-availability {
+  border-left-color: var(--accent);
+  color: var(--muted);
+}
+
+#sleeptrack-home .sd-habit-words span {
+  color: var(--accent);
+}
+
+#sleeptrack-home .sd-service,
+#sleeptrack-home .sd-journey-grid article,
+#sleeptrack-home .sd-values article,
+#sleeptrack-home .sd-values article:nth-child(2),
+#sleeptrack-home .sd-values article:nth-child(3),
+#sleeptrack-home .sd-credit-grid article,
+#sleeptrack-home .sd-faq-items details {
+  border: 1px solid var(--home-card-line);
+  border-radius: var(--r-xl, 20px);
+  background: var(--home-card);
+  color: var(--ink);
+}
+
+#sleeptrack-home .sd-service[open] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: color-mix(in srgb, var(--soft) 85%, transparent);
+  color: var(--ink);
+}
+
+#sleeptrack-home .sd-service summary > span,
+#sleeptrack-home .sd-faq-items summary > span {
+  color: var(--accent);
+}
+
+#sleeptrack-home .sd-explore {
+  color: var(--ink);
+}
+
+#sleeptrack-home .sd-explore > span,
+#sleeptrack-home .sd-project-round {
+  background: var(--accent);
+  color: var(--on-ink);
+}
+
+#sleeptrack-home .sd-journey-grid article,
+#sleeptrack-home .sd-credit-grid article {
+  padding: 26px 26px 22px;
+}
+
+#sleeptrack-home .sd-journey-grid p,
+#sleeptrack-home .sd-score-explanation,
+#sleeptrack-home .sd-values p,
+#sleeptrack-home .sd-values h3 > span,
+#sleeptrack-home .sd-credit-grid p,
+#sleeptrack-home .sd-report-heading > p,
+#sleeptrack-home .sd-gallery-note,
+#sleeptrack-home .sd-project > p,
+#sleeptrack-home .sd-faq-items p,
+#sleeptrack-home .sd-last-call .sd-release-note {
+  color: var(--muted);
+}
+
+#sleeptrack-home .sd-why .sd-about-intro {
+  border-top-color: var(--line);
+}
+
+#sleeptrack-home .sd-credit-grid article > strong {
+  color: var(--accent);
+  font-family: var(--display);
+  font-weight: 400;
+}
+
+#sleeptrack-home .sd-report-content ul,
+#sleeptrack-home .sd-last-call p {
+  color: var(--ink);
+}
+
+#sleeptrack-home .sd-project-visual {
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl, 20px);
+  background: var(--soft);
+}
+
+#sleeptrack-home .sd-faq-items {
+  display: grid;
+  gap: 10px;
+}
+
+#sleeptrack-home .sd-faq-items details,
+#sleeptrack-home .sd-faq-items details:last-child {
+  padding: 0 24px;
+  border-bottom: 1px solid var(--home-card-line);
+}
+
+#sleeptrack-home .sd-last-art {
+  background: radial-gradient(ellipse at 50% 130%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%);
+}
+
+#sleeptrack-home .sd-last-art b {
+  border-color: var(--line);
+  background: var(--home-card);
+}
+
+#sleeptrack-home .sd-pill-white {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-ink);
+}
+
+#sleeptrack-home .sd-pill-white:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+#sleeptrack-home button:focus-visible,
+#sleeptrack-home a:focus-visible,
+#sleeptrack-home summary:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+@media (max-width: 900px) {
+  #sleeptrack-home .sb-intro,
+  #sleeptrack-home .sb-stage {
+    width: calc(100% - 32px);
+  }
+
+  #sleeptrack-home .sb-intro {
+    padding-top: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sleeptrack-home .sb-change {
+    transition: none;
+  }
+}
